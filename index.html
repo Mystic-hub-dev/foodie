@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Foodie – hot food, fast</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <a class="logo" href="#" data-v="menu">Foodie</a>
+  <nav>
+    <button data-v="menu">Menu</button>
+    <button data-v="orders" id="nOrders" hidden>Orders</button>
+    <button data-v="admin" id="nAdmin" hidden>Manage</button>
+    <button id="nAuth" class="btn ghost">Log in</button>
+    <button id="nCart" class="btn">Cart <b id="cCount">0</b></button>
+  </nav>
+</header>
+
+<main>
+  <section id="menu" class="view">
+    <div class="hero">
+      <h1>Dinner at your door in 30 minutes.</h1>
+      <p>Burgers, pizza, sushi and more from kitchens near you.</p>
+      <a class="btn big" href="#grid">Browse the menu</a>
+      <span class="plate" aria-hidden="true">🍜</span>
+    </div>
+    <div id="chips" role="tablist"></div>
+    <div id="grid"></div>
+  </section>
+
+  <section id="orders" class="view" hidden>
+    <h2>Your orders</h2><div id="orderList"></div>
+  </section>
+
+  <section id="admin" class="view" hidden>
+    <h2>Add a product</h2>
+    <form id="pForm" class="panel">
+      <input id="pName" placeholder="Name" required>
+      <input id="pPrice" type="number" step="0.01" min="0.01" placeholder="Price" required>
+      <input id="pCat" placeholder="Category (e.g. Pizza)">
+      <input id="pImg" placeholder="Image URL (optional)">
+      <input id="pDesc" placeholder="Short description">
+      <button class="btn">Add product</button>
+    </form>
+    <h2>Create a user</h2>
+    <form id="uForm" class="panel">
+      <input id="uName" placeholder="Full name" required>
+      <input id="uEmail" type="email" placeholder="Email" required>
+      <input id="uPass" type="password" placeholder="Password (6+ characters)" required minlength="6">
+      <select id="uRole"><option value="user">Customer</option><option value="admin">Admin</option></select>
+      <button class="btn">Create user</button>
+    </form>
+    <h2>Users</h2><div id="userList"></div>
+    <h2>Menu items</h2><div id="adminList"></div>
+    <h2>All orders</h2><div id="adminOrders"></div>
+  </section>
+</main>
+
+<div id="veil" hidden></div>
+<aside id="drawer" aria-label="Cart">
+  <h2>Your cart</h2>
+  <div id="cartItems"></div>
+  <input id="addr" placeholder="Delivery address">
+  <div class="total"><span>Total</span><b id="cTotal">$0.00</b></div>
+  <button id="checkout" class="btn big">Place order</button>
+</aside>
+
+<dialog id="authDlg">
+  <form id="authForm">
+    <h2 id="authTitle">Log in</h2>
+    <input id="aName" placeholder="Your name" hidden>
+    <input id="aEmail" type="email" placeholder="Email" required>
+    <input id="aPass" type="password" placeholder="Password (6+ characters)" required minlength="6">
+    <p id="aErr" class="err"></p>
+    <button class="btn big">Continue</button>
+    <button type="button" id="aSwap" class="link">New here? Create an account</button>
+    <button type="button" id="aClose" class="link">Cancel</button>
+  </form>
+</dialog>
+<div id="toast" role="status"></div>
+<script src="app.js"></script>
+</body>
+</html>
